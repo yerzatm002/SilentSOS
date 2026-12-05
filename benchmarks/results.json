@@ -1,0 +1,258 @@
+{
+  "source": "room.avi",
+  "synthetic": true,
+  "fps": 4.0,
+  "duration_s": 48.0,
+  "sha256": "1bdd16d99e3f4bf2dbae1739d0e1a397ddbe34dfd392069d5dd4cb55ce54cb78",
+  "installed_ram_gib": 15.84,
+  "gpu": "NVIDIA GeForce GTX 1650, 4096 MiB, 592.27",
+  "python": "3.11.8",
+  "model": "moondream",
+  "model_details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "phi2",
+    "families": [
+      "phi2",
+      "clip"
+    ],
+    "parameter_size": "1B",
+    "quantization_level": "Q4_0"
+  },
+  "platform": "Windows-10-10.0.19045-SP0",
+  "ollama": "ollama version is 0.40.21",
+  "trigger_annotation_s": 24,
+  "period_s": 8,
+  "periodic": {
+    "attempts": 6,
+    "valid_responses": 5,
+    "median_success_latency_s": 4.886,
+    "total_success_latency_s": 25.214,
+    "prompt_tokens": 4075,
+    "generated_tokens": 124,
+    "peak_working_set_mib": 143.0,
+    "peak_device_vram_mib": 2163,
+    "exact_people_matches": 5,
+    "rows": [
+      {
+        "window_s": [
+          0,
+          8.0
+        ],
+        "sample_s": [
+          0.0,
+          1.25,
+          2.25,
+          3.5,
+          4.5,
+          5.75,
+          6.75,
+          8.0
+        ],
+        "error": "Local Ollama is unavailable or exceeded its time limit."
+      },
+      {
+        "window_s": [
+          0,
+          16.0
+        ],
+        "sample_s": [
+          0.0,
+          2.25,
+          4.5,
+          6.75,
+          9.25,
+          11.5,
+          13.75,
+          16.0
+        ],
+        "latency_s": 7.073,
+        "prompt_tokens": 815,
+        "generated_tokens": 24,
+        "observations": {
+          "people": "one visible",
+          "posture": "upright",
+          "setting": "indoors"
+        },
+        "model_load_s": 0.037,
+        "expected_people": "one visible",
+        "exact_people_match": true
+      },
+      {
+        "window_s": [
+          3.0,
+          24.0
+        ],
+        "sample_s": [
+          3.0,
+          6.0,
+          9.0,
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "latency_s": 4.886,
+        "prompt_tokens": 815,
+        "generated_tokens": 25,
+        "observations": {
+          "people": "one visible",
+          "posture": "upright",
+          "setting": "indoors"
+        },
+        "model_load_s": 0.03,
+        "expected_people": "one visible",
+        "exact_people_match": true
+      },
+      {
+        "window_s": [
+          11.0,
+          32.0
+        ],
+        "sample_s": [
+          11.0,
+          14.0,
+          17.0,
+          20.0,
+          23.0,
+          26.0,
+          29.0,
+          32.0
+        ],
+        "latency_s": 3.933,
+        "prompt_tokens": 815,
+        "generated_tokens": 25,
+        "observations": {
+          "people": "one visible",
+          "posture": "upright",
+          "setting": "indoors"
+        },
+        "model_load_s": 0.005,
+        "expected_people": "one visible",
+        "exact_people_match": true
+      },
+      {
+        "window_s": [
+          19.0,
+          40.0
+        ],
+        "sample_s": [
+          19.0,
+          22.0,
+          25.0,
+          28.0,
+          31.0,
+          34.0,
+          37.0,
+          40.0
+        ],
+        "latency_s": 5.366,
+        "prompt_tokens": 815,
+        "generated_tokens": 26,
+        "observations": {
+          "people": "one visible",
+          "posture": "upright",
+          "setting": "indoors"
+        },
+        "model_load_s": 0.042,
+        "expected_people": "one visible",
+        "exact_people_match": true
+      },
+      {
+        "window_s": [
+          27.0,
+          48.0
+        ],
+        "sample_s": [
+          27.0,
+          30.0,
+          33.0,
+          36.0,
+          38.75,
+          41.75,
+          44.75,
+          47.75
+        ],
+        "latency_s": 3.956,
+        "prompt_tokens": 815,
+        "generated_tokens": 24,
+        "observations": {
+          "people": "one visible",
+          "posture": "upright",
+          "setting": "indoors"
+        },
+        "model_load_s": 0.005,
+        "expected_people": "one visible",
+        "exact_people_match": true
+      }
+    ]
+  },
+  "event": {
+    "attempts": 2,
+    "valid_responses": 2,
+    "median_success_latency_s": 7.4795,
+    "total_success_latency_s": 14.959,
+    "prompt_tokens": 1630,
+    "generated_tokens": 50,
+    "peak_working_set_mib": 142.6,
+    "peak_device_vram_mib": 2163,
+    "exact_people_matches": 2,
+    "rows": [
+      {
+        "window_s": [
+          3,
+          24
+        ],
+        "sample_s": [
+          3.0,
+          6.0,
+          9.0,
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "latency_s": 10.868,
+        "prompt_tokens": 815,
+        "generated_tokens": 25,
+        "observations": {
+          "people": "one visible",
+          "posture": "upright",
+          "setting": "indoors"
+        },
+        "model_load_s": 5.222,
+        "expected_people": "one visible",
+        "exact_people_match": true
+      },
+      {
+        "window_s": [
+          3,
+          39
+        ],
+        "sample_s": [
+          3.0,
+          8.25,
+          13.25,
+          18.5,
+          23.5,
+          28.75,
+          33.75,
+          39.0
+        ],
+        "latency_s": 4.091,
+        "prompt_tokens": 815,
+        "generated_tokens": 25,
+        "observations": {
+          "people": "one visible",
+          "posture": "upright",
+          "setting": "indoors"
+        },
+        "model_load_s": 0.009,
+        "expected_people": "one visible",
+        "exact_people_match": true
+      }
+    ]
+  }
+}

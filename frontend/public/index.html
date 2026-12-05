@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#101619"/>
+  <title>SilentSOS | Operator console</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="/app.css"/>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 7v9c0 6-5 10-11 13C10 26 5 22 5 16V7L16 3Z" stroke="currentColor" stroke-width="2"/><path d="M16 10v12M10 16h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><h1>Silent<span>SOS</span></h1><p>EDGE ASSISTANCE CONSOLE</p></div></div>
+    <div class="topmeta"><span class="tag local">LOCAL PROCESSING</span><span id="connection" class="tag">CONNECTING</span><span class="tag demo">HACKATHON DEMO</span></div>
+  </header>
+  <main class="workspace">
+    <section class="intro"><div><div class="eyebrow">HEALTH &amp; WELL-BEING / CALLME CHAMP</div><h2>Silent assistance.</h2><p>A contact-free way to request help. The operator stays in control.</p></div><div class="clock" id="clock"></div></section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div id="alert" class="alert" role="alert" hidden><div class="alert-icon">!</div><div><strong id="alert-title">SOS request received</strong><p id="alert-detail">Human review required.</p></div><button id="review-alert" class="button alert-button">Review request</button></div>
+    <section class="stats" aria-label="Station status">
+      <article><span class="caption">CAMERA</span><strong id="camera-stat">Starting</strong><span id="camera-detail">Opening device...</span></article>
+      <article><span class="caption">OPEN REQUESTS</span><strong id="open-count">0</strong><span>Awaiting operator review</span></article>
+      <article><span class="caption">LOCAL VLM</span><strong id="model-name">-</strong><span>Event-triggered analysis</span></article>
+      <article><span class="caption">INCIDENT HISTORY</span><strong id="total-count">0</strong><span>Stored on this station</span></article>
+    </section>
+    <div class="columns">
+      <section class="panel live-panel" aria-labelledby="live-title">
+        <div class="panel-head"><div><div class="eyebrow">01 / LIVE MONITOR</div><h3 id="live-title">Camera feed</h3></div><span class="tag" id="camera-tag">STARTING</span></div>
+        <div class="video-wrap"><img id="live-image" alt="Local live camera feed" hidden/><div id="video-placeholder" class="video-placeholder"><svg width="52" height="52" viewBox="0 0 32 32" fill="none"><rect x="3" y="7" width="19" height="18" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m22 13 7-4v14l-7-4" stroke="currentColor" stroke-width="1.5"/></svg><span id="video-message">Waiting for the local camera</span></div><div class="camera-overlay" id="camera-overlay" hidden><span id="camera-id">CAM-01</span><span id="source-label">LIVE</span></div></div>
+        <div class="gesture"><div class="row"><div><div class="caption">GESTURE VALIDATION</div><h4 id="gesture-label">Waiting for open palm</h4></div><div class="timer"><span id="gesture-time">0.0</span><small id="gesture-target"> / 6.0 s</small></div></div><progress id="gesture-progress" max="6" value="0" aria-label="Open palm hold time"></progress><p id="gesture-help">Hold an open palm toward the camera for 6 seconds, or use Signal for Help.</p>
+          <div class="sequence" aria-label="Signal for Help sequence"><span id="step-open"><b>01</b> Open palm</span><span id="step-tuck"><b>02</b> Thumb tucked</span><span id="step-close"><b>03</b> Close fingers</span></div>
+          <p>Dynamic signal: perform all three steps with the same hand. A fist alone is not a request.</p><div id="latched" class="inline-note" hidden>Request confirmed. Release the hand before requesting again.</div></div>
+        <div class="edge-controls">
+          <div class="row"><div><div class="caption">ACCESSIBILITY SETTINGS</div><h4>Open-palm confirmation</h4></div><strong id="hold-value">6 s</strong></div>
+          <div class="settings-row"><label class="sr-only" for="hold-input">Hold duration in seconds</label><input id="hold-input" type="range" min="2" max="10" step="1" value="6"/><button id="hold-apply" class="button">Apply</button></div>
+          <p class="muted" id="settings-note">2–10 seconds. A change resets an unconfirmed gesture; an existing alert stays active. Default is 6 s.</p>
+          <div class="pose-panel"><div class="row"><div><div class="caption">EXPERIMENTAL / PASSIVE WELFARE CHECK</div><h4>Focoos RTMO-S</h4></div><span class="tag" id="pose-tag">DISABLED</span></div><p id="pose-detail">Start with -EnablePose to enable local posture checks.</p><p id="pose-metrics" class="muted"></p><details id="pose-preview-panel" hidden><summary>Inspect last sampled skeleton (not live)</summary><img id="pose-preview" alt="Last locally sampled RTMO body keypoints" hidden/></details><p class="muted">Horizontal posture is not a diagnosis or a confirmed fall. Human review is required.</p></div>
+        </div><div class="privacy"><span class="dot"></span><div><strong>Privacy by design</strong><p>Non-incident frames remain in a short rolling memory buffer. Incident clips are stored locally; no audio is recorded.</p></div></div>
+      </section>
+      <section class="panel incident-panel" aria-labelledby="incident-title">
+        <div class="panel-head"><div><div class="eyebrow">02 / OPERATOR REVIEW</div><h3 id="incident-title">Incident details</h3></div><span id="incident-status" class="tag">NO SELECTION</span></div>
+        <div id="empty-incident" class="empty"><div class="empty-icon">+</div><h4>No incident selected</h4><p>Confirmed SOS requests and experimental welfare checks will appear here automatically. Review the evidence before responding.</p></div>
+        <div id="incident-detail" hidden>
+          <div class="incident-meta"><div><span class="caption">REQUEST ID</span><strong id="incident-id"></strong></div><div><span class="caption">CONFIRMED</span><strong id="incident-time"></strong></div></div>
+          <div class="response-panel"><div class="row"><div><span class="caption">TRIGGER TYPE</span><strong id="trigger-type">Open palm</strong></div><div class="response-counter"><span class="caption" id="response-label">Awaiting acknowledgement</span><strong id="response-timer">—</strong></div></div><div class="response-times"><div><span class="caption">ACKNOWLEDGED</span><span id="ack-time">—</span></div><div><span class="caption">SIMULATED DISPATCH</span><span id="dispatch-time">—</span></div></div><p id="trigger-note" class="muted">Operator review required; no real emergency dispatch.</p></div>
+          <div class="subhead"><h4>Local AI observations</h4><span class="tag" id="analysis-status">PENDING</span></div>
+          <div class="analysis"><div class="analysis-category" id="analysis-category">Awaiting analysis</div><p id="analysis-description"></p><p id="analysis-uncertainty" class="muted"></p><p id="analysis-offsets" class="muted"></p><p id="analysis-error" class="warning" hidden></p></div>
+          <div class="subhead"><h4>Evidence</h4><span class="tag" id="evidence-status">RECORDING</span></div>
+          <div class="evidence-frame"><video id="evidence-video" controls preload="metadata" playsinline hidden></video><img id="evidence-thumb" alt="Incident confirmation frame" hidden/><p id="evidence-message">Preparing the incident clip...</p></div>
+          <div class="actions"><button class="button primary" id="acknowledge">Acknowledge</button><button class="button" id="dispatch">Simulate dispatch</button><button class="button delete" id="delete">Delete incident</button></div>
+          <p class="fineprint">Simulation only. No emergency services are contacted. AI does not determine guilt, intent or a medical diagnosis.</p>
+        </div>
+      </section>
+    </div>
+    <section class="panel history" aria-labelledby="history-title"><div class="panel-head"><div><div class="eyebrow">03 / LOCAL HISTORY</div><h3 id="history-title">Incident log</h3></div><button id="refresh" class="button">Refresh</button></div><div class="table-scroll"><table><thead><tr><th>Request / camera</th><th>Confirmed</th><th>Trigger</th><th>Response</th><th>Time to ack.</th><th>AI analysis</th><th>Evidence</th><th></th></tr></thead><tbody id="history-body"></tbody></table></div><p class="empty-history" id="empty-history">No incidents recorded.</p></section>
+    <details class="panel benchmark"><summary><div><div class="eyebrow">04 / JURY EVIDENCE</div><h3>Efficiency benchmark</h3></div><span class="tag">SUPPLIED MEASUREMENTS</span></summary><div id="benchmark-body" class="benchmark-body"><p>Loading archived benchmark results...</p></div></details>
+    <footer><span>SilentSOS / caLLMe Champ / Local AI prototype</span><span>Supplementary assistance only · human review required</span></footer>
+  </main>
+  <dialog id="delete-dialog"><form method="dialog"><h3>Delete this incident?</h3><p>This removes the incident and locally stored evidence. Playback must stop; deletion can be briefly deferred if the file is in use.</p><div class="actions"><button class="button" value="cancel">Cancel</button><button class="button delete" value="confirm">Delete permanently</button></div></form></dialog>
+</body>
+</html>

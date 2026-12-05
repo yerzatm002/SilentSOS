@@ -1,0 +1,33 @@
+{
+  "source": "42-second labeled image replay",
+  "model": "silentsos-absent-test-model",
+  "created": 1,
+  "clip_seconds": 36.083,
+  "frames_streamed": true,
+  "operator_actions_passed": true,
+  "analysis_status": "failed",
+  "analysis": null,
+  "analysis_error": "Local Ollama show returned HTTP 404. Check the installed vision model.",
+  "event_seconds": [
+    {
+      "event": "incident_created",
+      "analysis_status": "pending",
+      "elapsed": 26.532
+    },
+    {
+      "event": "analysis_updated",
+      "analysis_status": "failed",
+      "elapsed": 26.563
+    },
+    {
+      "event": "analysis_updated",
+      "analysis_status": "failed",
+      "elapsed": 41.532
+    },
+    {
+      "event": "incident_updated",
+      "analysis_status": "failed",
+      "elapsed": 42.032
+    }
+  ]
+}
